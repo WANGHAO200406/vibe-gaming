@@ -1,0 +1,64 @@
+# Vibe Gaming 默认配置文件
+# 完整配置说明请参考 README.md
+
+api:
+  base_url: "https://api.openai.com/v1"
+  api_key: "${OPENAI_API_KEY}"
+  model: "gpt-4o"
+  max_tokens: 300
+  temperature: 0.7
+  streaming: true
+
+stt:
+  backend: "faster-whisper"    # "faster-whisper" | "openai"
+  faster_whisper:
+    model_size: "base"         # tiny | base | small | medium | large-v3
+    device: "auto"             # auto | cpu | cuda
+    compute_type: "int8"
+    language: "zh"             # null = 自动检测
+  openai_whisper:
+    model: "whisper-1"
+    language: "zh"
+
+tts:
+  backend: "edge-tts"          # "edge-tts" | "openai"
+  edge_tts:
+    voice: "zh-CN-YunxiNeural"
+    rate: "+0%"
+    volume: "+0%"
+  openai_tts:
+    model: "tts-1"
+    voice: "alloy"
+    speed: 1.0
+
+audio:
+  input_device: null            # null = 系统默认麦克风
+  output_device: null           # null = 系统默认输出
+  sample_rate: 16000
+  channels: 1
+  vad:
+    enabled: true
+    energy_threshold: 300
+    silence_duration: 1.5       # 静音多少秒判定说完(秒)
+    min_speech_duration: 0.5    # 最短语音片段(秒)
+
+screen_capture:
+  enabled: true
+  interval: 5.0                 # 截图间隔(秒)
+  monitor: 0                    # 显示器编号, 0=主显示器
+  backend: "mss"                # "mss" | "dxcam"
+  max_dimension: 1280           # 缩放最大边长(节省token)
+  jpeg_quality: 80
+
+persona:
+  system_prompt: |
+    你是一个友好的游戏伙伴，正在观看玩家的游戏画面。
+    你可以看到游戏截图，也能听到玩家说的话。
+    请用简洁、有趣的方式回应，像朋友一样聊天。
+    保持回复简短（2-3句话），不要太啰嗦。
+    如果看到游戏画面中有值得注意的内容，主动提醒玩家。
+  # system_prompt_file: "config/personas/coach.yaml"
+
+conversation:
+  max_history: 20
+  max_images_in_context: 3

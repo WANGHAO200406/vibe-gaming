@@ -1,0 +1,43 @@
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Environment & secrets
+.env
+
+# Audio/image temp files
+*.mp3
+*.wav
+*.tmp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Tools
+.ruff_cache/
+.pytest_cache/
+.mypy_cache/
+htmlcov/
+.coverage
+
+# Spec workflow
+.spec-workflow/
+
+# Claude
+.claude/
